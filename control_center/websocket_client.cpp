@@ -376,7 +376,7 @@ static void *websocket_thread(void *arg) {
          c->stop();
          delete c;
          std::cout<<"exit from websocket_thread"<<std::endl;
-         //websocket_start();//TODO:不再重新启动，而是等待唤醒词触发后重新启动
+         websocket_start();//TODO:不再重新启动，而是等待唤醒词触发后重新启动
      } catch (websocketpp::exception const & e) {
          std::cout << "exit hear!" << e.what() << "exit here!!" << std::endl;
      }
