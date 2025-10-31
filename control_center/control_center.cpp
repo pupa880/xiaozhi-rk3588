@@ -293,7 +293,6 @@ static void process_other_json(const char *buffer, size_t size)
             "confused"
         */          
             auto emotion = j["emotion"];
-            mqtt_xiaozhi_client.publish_ai_emotion(emotion.get<std::string>());
         } else if (j["type"] == "mcp") {
             parse_mcp_json(j["payload"]);
         }

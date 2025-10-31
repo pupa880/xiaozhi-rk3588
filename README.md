@@ -21,6 +21,7 @@ TODO:
 - [fxYAML](https://github.com/fktn-k/fkYAML)
 - [websocketpp](https://github.com/zaphoyd/websocketpp)
 - [json](https://github.com/nlohmann/json)
+- [boost](https://www.boost.org/)
 - opus-dev
 - avresample-dev
 - speexdsp-dev
@@ -41,7 +42,7 @@ sudo make install
 其他依赖可运行以下命令安装：
 
 ```bash
-sudo apt-get install libopus-dev libavresample-dev libswresample-dev libspeexdsp-dev`
+sudo apt-get install libopus-dev libavresample-dev libswresample-dev libspeexdsp-dev libboost-all-dev
 ```
 
 # 编译
