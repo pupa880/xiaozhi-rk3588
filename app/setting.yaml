@@ -1,0 +1,22 @@
+# program read only
+# websocket_token 是用于WebSocket连接的认证令牌
+websocket_token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxOTYwMTQxOTQzNTI2ODU0NjU3IiwidXNlclJlYWxtIjoiNCIsInRlcm1pbmFsIjoiMSIsImV4cCI6MTc3Njk5MTE5NH0.Fj15yS9E8eGQYbMxbwVdRIeFcRa5NGjTnGHTmdmUS5A"
+ota_url: "http://172.16.2.16:4003/xiaozhi/ota/"
+audio:
+  play:
+    card: "hw:4" # 这个标识用于调整/获取音频设备的信息（包括音量等），命名约定见 https://www.alsa-project.org/alsa-doc/alsa-lib/control.html#control_cards_id
+    selem_name: "PCM" # 这个标识用于 alsa 框架调整音量的元素，可以用 amixer controls 查看所有元素(常见有PCM,Master,Headphone,Speaker,如果更换设备需要检查这个值有没有变)
+    device: "default" # 播放设备，可以用 aplay -L 列出所有设备，命名约定见 https://www.alsa-project.org/alsa-doc/alsa-lib/pcm.html#pcm_dev_names
+    volume: 30 # 扬声器默认的音量大小，范围 0-100
+    sample_rate: 16000 # 播放设备的采样率，单位 Hz
+    channels: 1 # 播放设备的通道数，一般为 1 或 2
+    format: "S16_LE" # 播放设备的样本格式，现在只能为 S16_LE，TODO: 支持其他格式
+  record:
+    card: "hw:3" # 暂时没有用到
+    device: "default" # 录音设备，可以用 arecord -L 列出所有设备，命名约定见 https://www.alsa-project.org/alsa-doc/alsa-lib/pcm.html#pcm_dev_names
+    sample_rate: 16000 # 录音设备的采样率，单位 Hz
+    channels: 1 # 录音设备的通道数，一般为 1 或 2
+    format: "S16_LE" # 录音设备的样本格式，现在只能为 S16_LE，TODO: 支持其他格式
+board: # 这个会作为额外信息发送给服务器，用于标识当前运行的设备
+  name: "xiaozhi-rk3588"
+  version: "0.0.1"

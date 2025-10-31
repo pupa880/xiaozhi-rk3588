@@ -1,0 +1,9 @@
+*.d
+*.o
+*.app
+log
+.vscode/
+.marscode/
+build/
+third_lib/
+control_center/persist/
